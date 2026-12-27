@@ -4,7 +4,7 @@ Tags: mcp, ai, oauth, rest-api, content
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Filters:
 * `khushal_content_bridge_allowed_origins` – browser origins allowed to call the MCP endpoint (default: this site).
 
 == Changelog ==
+
+= 0.5.3 =
+* Security: a sign-in code or refresh token can now be exchanged only once, even when several requests use it at the same moment.
 
 = 0.5.2 =
 * First public release under the name Khushal Content Bridge for AI.

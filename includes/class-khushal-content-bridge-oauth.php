@@ -736,7 +736,17 @@ class Khushal_Content_Bridge_OAuth {
 			$this->revoke_grant( $row['grant_id'] );
 			return new WP_Error( 'invalid_grant', 'Authorization code already used.' );
 		}
-		$this->mark_revoked( (int) $row['id'] );
+		$valid = $this->check_code( $row, $p, $verifier );
+		if ( is_wp_error( $valid ) ) {
+			// A failed attempt also uses up the code.
+			$this->claim_token( (int) $row['id'] );
+			return $valid;
+		}
+		return $this->redeem( $row, 'Authorization code already used.' );
+	}
+
+	/** Checks an unused authorization code against the request. Returns true or a WP_Error. */
+	private function check_code( array $row, array $p, $verifier ) {
 		if ( (int) $row['expires_at'] < time() ) {
 			return new WP_Error( 'invalid_grant', 'Authorization code expired.' );
 		}
@@ -754,7 +764,7 @@ class Khushal_Content_Bridge_OAuth {
 		if ( ! self::user_may_connect( (int) $row['user_id'] ) ) {
 			return new WP_Error( 'invalid_grant', 'The approving user can no longer connect apps.' );
 		}
-		return $this->issue_tokens( $client['client_id'], (int) $row['user_id'], $row['grant_id'], $row['granted_at'] );
+		return true;
 	}
 
 	private function exchange_refresh_token( array $client, array $p ) {
@@ -770,8 +780,27 @@ class Khushal_Content_Bridge_OAuth {
 		if ( (int) $row['expires_at'] < time() || ! self::user_may_connect( (int) $row['user_id'] ) ) {
 			return new WP_Error( 'invalid_grant', 'Refresh token expired.' );
 		}
-		$this->mark_revoked( (int) $row['id'] );
-		return $this->issue_tokens( $client['client_id'], (int) $row['user_id'], $row['grant_id'], $row['granted_at'] );
+		return $this->redeem( $row, 'Refresh token was already used or revoked.' );
+	}
+
+	/**
+	 * Exchanges a single-use code or refresh token for new tokens. Of several simultaneous
+	 * requests, only the one that claims the credential gets tokens.
+	 *
+	 * The new tokens are stored before the claim on purpose: a request that loses the claim then
+	 * always finds the winner's tokens when it revokes the grant, so none can outlive the revocation.
+	 *
+	 * @param array  $row           Token row of the code or refresh token.
+	 * @param string $reuse_message Error for a credential that was already used.
+	 * @return array|WP_Error Token response.
+	 */
+	private function redeem( array $row, $reuse_message ) {
+		$tokens = $this->issue_tokens( $row['client_id'], (int) $row['user_id'], $row['grant_id'], $row['granted_at'] );
+		if ( ! $this->claim_token( (int) $row['id'] ) ) {
+			$this->revoke_grant( $row['grant_id'] );
+			return new WP_Error( 'invalid_grant', $reuse_message );
+		}
+		return $tokens;
 	}
 
 	public static function pkce_challenge( $verifier ) {
@@ -920,10 +949,11 @@ class Khushal_Content_Bridge_OAuth {
 		return $row ? $row : null;
 	}
 
-	private function mark_revoked( $id ) {
+	/** Marks an unused credential as used in one atomic step. True only for the request that did it. */
+	private function claim_token( $id ) {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table.
-		$wpdb->update( self::tokens_table(), array( 'revoked' => 1 ), array( 'id' => (int) $id ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table.
+		return 1 === $wpdb->query( $wpdb->prepare( 'UPDATE %i SET revoked = 1 WHERE id = %d AND revoked = 0', self::tokens_table(), $id ) );
 	}
 
 	private function touch_client( $client_id ) {
