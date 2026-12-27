@@ -1,0 +1,546 @@
+/*
+ * Khushal Content Bridge admin styles.
+ * Follows the WordPress admin look: core colors, 4px radius, 1px borders, no gradients.
+ */
+
+.khushal-content-bridge-wrap {
+	--khushal-content-bridge-blue: #2271b1;
+	--khushal-content-bridge-blue-dark: #135e96;
+	--khushal-content-bridge-text: #1d2327;
+	--khushal-content-bridge-muted: #646970;
+	--khushal-content-bridge-border: #c3c4c7;
+	--khushal-content-bridge-border-light: #dcdcde;
+	--khushal-content-bridge-surface: #f6f7f7;
+	--khushal-content-bridge-green: #00a32a;
+	--khushal-content-bridge-green-bg: #edfaef;
+	--khushal-content-bridge-yellow: #996800;
+	--khushal-content-bridge-yellow-bg: #fcf9e8;
+	--khushal-content-bridge-red: #d63638;
+	--khushal-content-bridge-red-bg: #fcf0f1;
+	max-width: 1200px;
+	color: var(--khushal-content-bridge-text);
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.khushal-content-bridge-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 4px;
+	padding: 16px 0 12px;
+}
+
+.khushal-content-bridge-logo.dashicons {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	font-size: 22px;
+	line-height: 40px;
+	text-align: center;
+	color: #fff;
+	background: var(--khushal-content-bridge-blue);
+	border-radius: 4px;
+}
+
+.khushal-content-bridge-header h1 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.khushal-content-bridge-header p {
+	margin: 2px 0 0;
+	color: var(--khushal-content-bridge-muted);
+	font-size: 13px;
+}
+
+.khushal-content-bridge-version {
+	padding: 1px 7px;
+	color: var(--khushal-content-bridge-muted);
+	background: #fff;
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+.khushal-content-bridge-eyebrow {
+	margin: 0 0 4px;
+	color: var(--khushal-content-bridge-muted);
+	font-size: 11px !important;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.khushal-content-bridge-tabs {
+	margin: 8px 0 0;
+}
+
+/* Cards ----------------------------------------------------------------- */
+
+.khushal-content-bridge-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.khushal-content-bridge-card,
+.khushal-content-bridge-token-reveal {
+	box-sizing: border-box;
+	padding: 16px 20px 20px;
+	background: #fff;
+	border: 1px solid var(--khushal-content-bridge-border);
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.khushal-content-bridge-connections,
+.khushal-content-bridge-proposals,
+.khushal-content-bridge-audit {
+	margin-top: 16px;
+}
+
+.khushal-content-bridge-card-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: -16px -20px 16px;
+	padding: 12px 20px;
+	border-bottom: 1px solid var(--khushal-content-bridge-border-light);
+}
+
+.khushal-content-bridge-card h2 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.khushal-content-bridge-card h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Status labels --------------------------------------------------------- */
+
+.khushal-content-bridge-status,
+.khushal-content-bridge-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	color: #50575e;
+	background: #f0f0f1;
+	border-radius: 2px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.khushal-content-bridge-status.is-active,
+.khushal-content-bridge-badge.is-applied,
+.khushal-content-bridge-badge.is-restored {
+	color: #007017;
+	background: var(--khushal-content-bridge-green-bg);
+}
+
+.khushal-content-bridge-status.is-inactive,
+.khushal-content-bridge-badge.is-pending {
+	color: var(--khushal-content-bridge-yellow);
+	background: var(--khushal-content-bridge-yellow-bg);
+}
+
+.khushal-content-bridge-badge.is-rejected,
+.khushal-content-bridge-badge.is-failed,
+.khushal-content-bridge-badge.is-conflicted {
+	color: #b32d2e;
+	background: var(--khushal-content-bridge-red-bg);
+}
+
+/* Detail lists ---------------------------------------------------------- */
+
+.khushal-content-bridge-details {
+	margin: 0;
+}
+
+.khushal-content-bridge-details > div {
+	display: grid;
+	grid-template-columns: 170px minmax(0, 1fr);
+	gap: 16px;
+	padding: 10px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.khushal-content-bridge-details > div:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.khushal-content-bridge-details dt {
+	color: var(--khushal-content-bridge-muted);
+}
+
+.khushal-content-bridge-details dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.khushal-content-bridge-details code,
+.khushal-content-bridge-copy-row code {
+	padding: 3px 6px;
+	background: var(--khushal-content-bridge-surface);
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 2px;
+	font-size: 12px;
+}
+
+.khushal-content-bridge-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.khushal-content-bridge-copy-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.khushal-content-bridge-copy-row code {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* New token notice ------------------------------------------------------ */
+
+.khushal-content-bridge-token-reveal {
+	margin-top: 16px;
+	border-left: 4px solid var(--khushal-content-bridge-green);
+}
+
+.khushal-content-bridge-token-reveal p {
+	margin: 4px 0 12px;
+}
+
+.khushal-content-bridge-token-value {
+	flex: 1;
+	padding: 8px 10px;
+	overflow-wrap: anywhere;
+	background: var(--khushal-content-bridge-surface);
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 2px;
+	font-size: 13px;
+}
+
+/* Proposals and activity ------------------------------------------------ */
+
+.khushal-content-bridge-note,
+.khushal-content-bridge-muted,
+.khushal-content-bridge-empty {
+	color: var(--khushal-content-bridge-muted);
+}
+
+.khushal-content-bridge-note {
+	margin: 16px 0 0;
+	font-size: 13px;
+}
+
+.khushal-content-bridge-muted {
+	font-size: 13px !important;
+}
+
+.khushal-content-bridge-filters {
+	float: none;
+	margin: 0 0 12px;
+}
+
+.khushal-content-bridge-proposal-table,
+.khushal-content-bridge-log-table {
+	margin-top: 8px;
+}
+
+.khushal-content-bridge-proposal-detail {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--khushal-content-bridge-border-light);
+}
+
+.khushal-content-bridge-proposal-detail .khushal-content-bridge-details,
+.khushal-content-bridge-meta-preview {
+	margin-bottom: 16px;
+}
+
+.khushal-content-bridge-comparison {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.khushal-content-bridge-comparison pre {
+	min-height: 100px;
+	margin: 0;
+	padding: 12px;
+	overflow: auto;
+	background: var(--khushal-content-bridge-surface);
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 2px;
+	font-size: 12px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.khushal-content-bridge-connections form {
+	margin: 0;
+}
+
+/* Guide ----------------------------------------------------------------- */
+
+.khushal-content-bridge-guide {
+	display: grid;
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.khushal-content-bridge-guide .khushal-content-bridge-card h2 {
+	margin: 0 0 8px;
+	font-size: 15px;
+}
+
+.khushal-content-bridge-guide p {
+	margin: 0 0 10px;
+}
+
+.khushal-content-bridge-flow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.khushal-content-bridge-flow li {
+	margin: 0;
+	padding: 12px 14px;
+	background: var(--khushal-content-bridge-surface);
+	border-left: 3px solid var(--khushal-content-bridge-blue);
+}
+
+.khushal-content-bridge-flow strong {
+	display: block;
+	margin-bottom: 2px;
+}
+
+.khushal-content-bridge-step {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.khushal-content-bridge-step-number {
+	flex: 0 0 28px;
+	box-sizing: border-box;
+	height: 28px;
+	color: var(--khushal-content-bridge-blue);
+	background: #fff;
+	border: 2px solid var(--khushal-content-bridge-blue);
+	border-radius: 50%;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 24px;
+	text-align: center;
+}
+
+.khushal-content-bridge-step-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.khushal-content-bridge-step-body ol,
+.khushal-content-bridge-list,
+.khushal-content-bridge-prompts {
+	margin: 8px 0 8px 20px;
+}
+
+.khushal-content-bridge-list {
+	list-style: disc;
+}
+
+.khushal-content-bridge-list li,
+.khushal-content-bridge-prompts li,
+.khushal-content-bridge-step-body ol li {
+	margin-bottom: 4px;
+}
+
+.khushal-content-bridge-snippet-wrap {
+	position: relative;
+	margin: 8px 0 12px;
+}
+
+.khushal-content-bridge-snippet-wrap pre {
+	margin: 0;
+	padding: 10px 76px 10px 12px;
+	overflow: auto;
+	background: var(--khushal-content-bridge-surface);
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 2px;
+	white-space: pre;
+}
+
+.khushal-content-bridge-snippet-wrap code {
+	padding: 0;
+	color: var(--khushal-content-bridge-text);
+	background: none;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.khushal-content-bridge-snippet-copy {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+}
+
+.khushal-content-bridge-client {
+	margin: 0;
+	background: #fff;
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-top-width: 0;
+}
+
+.khushal-content-bridge-client:first-of-type {
+	border-top-width: 1px;
+}
+
+.khushal-content-bridge-client summary {
+	padding: 10px 12px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.khushal-content-bridge-client summary:hover {
+	color: var(--khushal-content-bridge-blue);
+}
+
+.khushal-content-bridge-client[open] summary {
+	background: var(--khushal-content-bridge-surface);
+	border-bottom: 1px solid var(--khushal-content-bridge-border-light);
+}
+
+.khushal-content-bridge-client > p,
+.khushal-content-bridge-client > ol,
+.khushal-content-bridge-client > .khushal-content-bridge-snippet-wrap {
+	margin-right: 12px;
+	margin-left: 12px;
+}
+
+.khushal-content-bridge-client > ol {
+	margin-left: 32px;
+}
+
+.khushal-content-bridge-guide-warning {
+	margin: 0 !important;
+}
+
+.khushal-content-bridge-trouble td:first-child {
+	width: 36%;
+}
+
+/* Consent screen -------------------------------------------------------- */
+
+.khushal-content-bridge-consent {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 24px auto;
+	padding: 24px 28px;
+	background: #fff;
+	border: 1px solid var(--khushal-content-bridge-border);
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.khushal-content-bridge-consent h1 {
+	margin: 0 0 8px;
+	padding: 0;
+	font-size: 21px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.khushal-content-bridge-consent h2 {
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.khushal-content-bridge-consent .khushal-content-bridge-details {
+	margin: 16px 0;
+}
+
+.khushal-content-bridge-consent-columns {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin: 16px 0;
+}
+
+.khushal-content-bridge-consent-columns > div {
+	padding: 12px 14px;
+	background: var(--khushal-content-bridge-surface);
+	border: 1px solid var(--khushal-content-bridge-border-light);
+	border-radius: 2px;
+}
+
+.khushal-content-bridge-consent-columns > div:first-child {
+	border-left: 3px solid var(--khushal-content-bridge-green);
+}
+
+.khushal-content-bridge-consent-columns > div:last-child {
+	border-left: 3px solid var(--khushal-content-bridge-red);
+}
+
+.khushal-content-bridge-consent .khushal-content-bridge-actions {
+	margin-top: 20px;
+}
+
+/* Small screens --------------------------------------------------------- */
+
+@media screen and (max-width: 782px) {
+	.khushal-content-bridge-grid,
+	.khushal-content-bridge-flow,
+	.khushal-content-bridge-comparison,
+	.khushal-content-bridge-consent-columns {
+		grid-template-columns: 1fr;
+	}
+
+	.khushal-content-bridge-details > div {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+
+	.khushal-content-bridge-copy-row {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.khushal-content-bridge-step {
+		gap: 12px;
+	}
+
+	.khushal-content-bridge-consent {
+		padding: 20px 16px;
+	}
+}
